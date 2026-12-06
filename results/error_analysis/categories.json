@@ -1,0 +1,26 @@
+{
+  "quantile": 0.1,
+  "thresholds": {
+    "midv500:contrast": 0.13615460000000001,
+    "midv500:sharpness": 113.851,
+    "smartdoc:contrast": 0.016148360000000004,
+    "smartdoc:sharpness": 566.5738
+  },
+  "counts": {
+    "low_contrast": 1032,
+    "clutter": 600,
+    "hand": 600,
+    "outside": 888,
+    "blur": 804
+  },
+  "runs": [
+    "m1",
+    "m2",
+    "m3_s0",
+    "m3_s1",
+    "m3_s2",
+    "m4_s0",
+    "m4_s1",
+    "m4_s2"
+  ]
+}

@@ -1,0 +1,9 @@
+method,dataset,detections_mean,detections_std,non_convex_mean,non_convex_std,area_ratio_median_mean,area_ratio_median_std,area_below_half_mean,area_below_half_std,area_above_twice_mean,area_above_twice_std
+m1,smartdoc,5055,,0,,0.990742,,0.000395648,,0.150544,
+m2,smartdoc,4559,,0,,0.991075,,0.0234701,,0.0629524,
+m3,smartdoc,5055,0,0,0,0.999334,0.000983505,0,0,0,0
+m4,smartdoc,5055,0,0.014639,0.00356632,0.996824,0.000862973,0.0274975,0.00961229,0,0
+m1,midv500,2166,,0,,2.49327,,0.108495,,0.720222,
+m2,midv500,2790,,0,,0.992786,,0.116846,,0.0243728,
+m3,midv500,2839,210.758,0,0,0.391584,0.139448,0.574621,0.0975064,0,0
+m4,midv500,3000,0,0.218444,0.0847036,0.199444,0.031438,0.789333,0.0822523,0,0

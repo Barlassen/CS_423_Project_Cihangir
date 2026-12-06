@@ -1,0 +1,638 @@
+{
+  "low_contrast": {
+    "m1": [
+      {
+        "sample_id": "background04_tax005_0111",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "31_jpn_drvlic_PS31_02",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "21_esp_id_old_PA21_09",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "01_alb_id_HS01_13",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      }
+    ],
+    "m2": [
+      {
+        "sample_id": "background05_letter005_0038",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "background05_paper005_0028",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "background05_patent005_0042",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "background05_datasheet005_0082",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      }
+    ],
+    "m3": [
+      {
+        "sample_id": "01_alb_id_PS01_02",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "31_jpn_drvlic_PS31_09",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "21_esp_id_old_PS21_06",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "41_srb_passport_PA41_26",
+        "ji_mean_over_runs": 0.0019275166666666667,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.00578255
+      }
+    ],
+    "m4": [
+      {
+        "sample_id": "21_esp_id_old_PS21_06",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "31_jpn_drvlic_PS31_08",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "01_alb_id_PS01_03",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "11_cze_passport_HS11_08",
+        "ji_mean_over_runs": 0.002716071,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.00122467
+      }
+    ]
+  },
+  "clutter": {
+    "m1": [
+      {
+        "sample_id": "21_esp_id_old_CA21_29",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "26_hrv_drvlic_CA26_28",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "06_bra_passport_CA06_03",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "41_srb_passport_CS41_23",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      }
+    ],
+    "m2": [
+      {
+        "sample_id": "31_jpn_drvlic_CS31_28",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "01_alb_id_CS01_10",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "36_pol_drvlic_CS36_20",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "46_ury_passport_CS46_08",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      }
+    ],
+    "m3": [
+      {
+        "sample_id": "06_bra_passport_CS06_21",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "36_pol_drvlic_CA36_10",
+        "ji_mean_over_runs": 0.0061450666666666666,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "41_srb_passport_CA41_20",
+        "ji_mean_over_runs": 0.019736466666666667,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0592094
+      },
+      {
+        "sample_id": "26_hrv_drvlic_CS26_26",
+        "ji_mean_over_runs": 0.04954069999999999,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0313001
+      }
+    ],
+    "m4": [
+      {
+        "sample_id": "31_jpn_drvlic_CS31_28",
+        "ji_mean_over_runs": 0.003182268,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.000760354
+      },
+      {
+        "sample_id": "06_bra_passport_CS06_27",
+        "ji_mean_over_runs": 0.015352527666666666,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.000445033
+      },
+      {
+        "sample_id": "46_ury_passport_CS46_12",
+        "ji_mean_over_runs": 0.024352880000000004,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.00472184
+      },
+      {
+        "sample_id": "26_hrv_drvlic_CA26_16",
+        "ji_mean_over_runs": 0.038450099999999994,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0356849
+      }
+    ]
+  },
+  "hand": {
+    "m1": [
+      {
+        "sample_id": "01_alb_id_HS01_13",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "26_hrv_drvlic_HS26_19",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "41_srb_passport_HA41_28",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "21_esp_id_old_HS21_03",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      }
+    ],
+    "m2": [
+      {
+        "sample_id": "41_srb_passport_HS41_04",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "11_cze_passport_HS11_01",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "16_deu_passport_new_HS16_26",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "26_hrv_drvlic_HS26_29",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      }
+    ],
+    "m3": [
+      {
+        "sample_id": "06_bra_passport_HS06_14",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "36_pol_drvlic_HS36_29",
+        "ji_mean_over_runs": 0.024084099999999997,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0438634
+      },
+      {
+        "sample_id": "21_esp_id_old_HS21_23",
+        "ji_mean_over_runs": 0.09522209999999999,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0937798
+      },
+      {
+        "sample_id": "01_alb_id_HA01_24",
+        "ji_mean_over_runs": 0.10309876666666666,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0391136
+      }
+    ],
+    "m4": [
+      {
+        "sample_id": "11_cze_passport_HS11_08",
+        "ji_mean_over_runs": 0.002716071,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.00122467
+      },
+      {
+        "sample_id": "46_ury_passport_HS46_09",
+        "ji_mean_over_runs": 0.004110726666666667,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.00399328
+      },
+      {
+        "sample_id": "06_bra_passport_HS06_12",
+        "ji_mean_over_runs": 0.016441233333333333,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0240275
+      },
+      {
+        "sample_id": "36_pol_drvlic_HS36_24",
+        "ji_mean_over_runs": 0.0375872,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0788243
+      }
+    ]
+  },
+  "outside": {
+    "m1": [
+      {
+        "sample_id": "36_pol_drvlic_PS36_11",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "16_deu_passport_new_PS16_01",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "31_jpn_drvlic_PS31_02",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "21_esp_id_old_PA21_09",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      }
+    ],
+    "m2": [
+      {
+        "sample_id": "36_pol_drvlic_PS36_02",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "16_deu_passport_new_PS16_08",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "21_esp_id_old_PA21_03",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "06_bra_passport_PS06_01",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      }
+    ],
+    "m3": [
+      {
+        "sample_id": "36_pol_drvlic_PS36_05",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "16_deu_passport_new_PS16_01",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "21_esp_id_old_PS21_01",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "01_alb_id_PS01_02",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      }
+    ],
+    "m4": [
+      {
+        "sample_id": "36_pol_drvlic_PS36_08",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "16_deu_passport_new_PS16_01",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "21_esp_id_old_PS21_02",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "31_jpn_drvlic_PS31_08",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      }
+    ]
+  },
+  "blur": {
+    "m1": [
+      {
+        "sample_id": "background02_tax005_0026",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "background03_datasheet005_0155",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "background03_patent005_0157",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "background03_letter005_0198",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      }
+    ],
+    "m2": [
+      {
+        "sample_id": "background05_letter005_0038",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "background05_patent005_0042",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "background05_tax005_0039",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "background05_paper005_0037",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      }
+    ],
+    "m3": [
+      {
+        "sample_id": "21_esp_id_old_PS21_04",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "16_deu_passport_new_PS16_11",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "01_alb_id_PS01_02",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "31_jpn_drvlic_PS31_10",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      }
+    ],
+    "m4": [
+      {
+        "sample_id": "16_deu_passport_new_PS16_11",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "21_esp_id_old_PS21_04",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "36_pol_drvlic_PS36_14",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "01_alb_id_PS01_03",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      }
+    ]
+  },
+  "outside_visible": {
+    "m1": [
+      {
+        "sample_id": "21_esp_id_old_PA21_09",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "01_alb_id_HS01_13",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "31_jpn_drvlic_PA31_03",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "06_bra_passport_PS06_26",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m1",
+        "ji_shown": 0.0
+      }
+    ],
+    "m2": [
+      {
+        "sample_id": "21_esp_id_old_PA21_03",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "31_jpn_drvlic_CS31_25",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "46_ury_passport_PS46_03",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "01_alb_id_CS01_10",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m2",
+        "ji_shown": 0.0
+      }
+    ],
+    "m3": [
+      {
+        "sample_id": "26_hrv_drvlic_PS26_03",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "16_deu_passport_new_PA16_04",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "06_bra_passport_PS06_07",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "21_esp_id_old_PS21_07",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m3_s0",
+        "ji_shown": 0.0
+      }
+    ],
+    "m4": [
+      {
+        "sample_id": "21_esp_id_old_PS21_07",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "36_pol_drvlic_PS36_16",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "16_deu_passport_new_PA16_04",
+        "ji_mean_over_runs": 0.0,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.0
+      },
+      {
+        "sample_id": "01_alb_id_PS01_10",
+        "ji_mean_over_runs": 0.0012409536666666667,
+        "shown_run": "m4_s0",
+        "ji_shown": 0.000382831
+      }
+    ]
+  }
+}

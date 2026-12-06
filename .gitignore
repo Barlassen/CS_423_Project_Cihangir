@@ -28,6 +28,7 @@ cache/
 *.jpg
 *.jpeg
 !docs/report/figures/*.jpg
+!results/error_analysis/*.jpg
 
 # LaTeX build files
 *.aux

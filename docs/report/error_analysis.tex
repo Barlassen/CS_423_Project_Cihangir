@@ -1,0 +1,137 @@
+\section{Error Analysis}
+\label{sec:errors}
+
+The averages in Section~\TBD{results section} hide where each method fails.
+In this section we group the test frames by capture condition and look at the
+frames on which each method does worst. All numbers come from the same
+per-frame results as the main tables. For the learned methods we average the
+per-frame $\JI$ over the three seeds and report mean $\pm$ standard deviation
+over seeds; the drawn predictions are those of the first seed.
+
+\subsection{Failure categories}
+
+We define five categories that correspond to the assumptions of the classical
+pipelines. A frame can belong to more than one.
+
+\begin{itemize}
+\item \emph{Low page-background contrast}: all SmartDoc background~05 frames,
+  plus the frames of each test set whose contrast between page and
+  background is in the lowest 10\% of that set. The contrast is the absolute
+  difference of the mean gray level in a thin band just inside the
+  ground-truth border and in a band of the same width just outside it
+  (4\% of the page diagonal, measured at a long side of 640 pixels).
+\item \emph{Clutter}: the MIDV-500 CS and CA clips.
+\item \emph{Hand occlusion}: the MIDV-500 HS and HA clips, where the document
+  is held in a hand.
+\item \emph{Corners outside the frame}: the MIDV-500 PS and PA clips, and any
+  frame with a ground-truth corner more than 1\% of the long image side
+  outside the image.
+\item \emph{Motion blur}: the frames of each test set in the lowest 10\% of
+  the variance of the Laplacian, computed over the page interior with the
+  border band excluded.
+\end{itemize}
+
+The two image measurements are relative to each test set because their
+absolute values depend on the resolution and the content of the dataset.
+The resulting thresholds are \TBD{contrast and sharpness thresholds per
+set}. Table~\ref{tab:categories} gives the mean $\JI$ of every method in each
+category.
+
+% Table: results/error_analysis/categories.tex (label tab:categories).
+\TBD{Table~\ref{tab:categories}, mean $\JI$ per category and method.}
+
+\subsection{Results by condition}
+
+\TBD{SmartDoc by background (Table~\ref{tab:smartdoc_background_meanji}):
+which background is hardest for each method and how large the gap between
+the classical and the learned methods is there.}
+
+\TBD{MIDV-500 by condition (Table~\ref{tab:midv500_condition_meanji}):
+ranking of the conditions for each method; whether the two phones (second
+letter of the code) differ.}
+
+\TBD{Campus set by surface, once the photos are labeled.}
+
+\subsection{Where the classical methods break}
+
+\paragraph{Low contrast}
+\TBD{Mean $\JI$ of \Mone and \Mtwo in this category compared with all
+frames; what the failing frames look like (Fig.~\ref{fig:gal_contrast}).}
+
+\paragraph{Clutter}
+\TBD{Whether the selected outline or line set follows background structure
+instead of the document; comparison of \Mone and \Mtwo.}
+
+\paragraph{Hand occlusion}
+\TBD{Effect of a finger crossing the border on the contour of \Mone and on
+the edge support of \Mtwo.}
+
+\paragraph{Corners outside the frame}
+\TBD{\Mone cannot return a corner outside the image by construction; whether
+\Mtwo recovers these corners from line intersections.}
+
+\paragraph{Motion blur}
+\TBD{Whether blur matters at all once contrast is controlled for.}
+
+\subsection{Where the learned methods break}
+
+\TBD{Categories in which \Mthree and \Mfour lose accuracy; whether their
+failures coincide with the classical ones or are different (for example on
+MIDV-500, which is far from the SmartDoc training data). Difference between
+fitting a quadrilateral to a mask (\Mthree) and predicting corners directly
+(\Mfour), in particular for corners outside the image.}
+
+\TBD{Variation over seeds: whether the seed standard deviation is small
+compared with the differences between categories.}
+
+\subsection{Failure examples}
+
+Figs.~\ref{fig:gal_contrast}--\ref{fig:gal_blur} show, for each category, the
+frames with the lowest $\JI$ for each method, at most one per video clip.
+Every tile shows the ground truth in green and the predictions of all four
+methods, so a frame that breaks one method can be compared with the others.
+
+\begin{figure*}[t]
+\centering
+% \includegraphics[width=\textwidth]{figures/gallery_low_contrast.jpg}
+\TBD{gallery\_low\_contrast}
+\caption{Low page-background contrast: worst frames per method.
+\TBD{one sentence on what the examples show}}
+\label{fig:gal_contrast}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+% \includegraphics[width=\textwidth]{figures/gallery_clutter.jpg}
+\TBD{gallery\_clutter}
+\caption{Cluttered background (MIDV-500 CS/CA): worst frames per method.
+\TBD{one sentence}}
+\label{fig:gal_clutter}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+% \includegraphics[width=\textwidth]{figures/gallery_hand.jpg}
+\TBD{gallery\_hand}
+\caption{Hand occlusion (MIDV-500 HS/HA): worst frames per method.
+\TBD{one sentence}}
+\label{fig:gal_hand}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+% \includegraphics[width=\textwidth]{figures/gallery_outside.jpg}
+\TBD{gallery\_outside}
+\caption{Corners outside the frame: worst frames per method. The gray area
+around an image shows the part of the plane outside the frame.
+\TBD{one sentence}}
+\label{fig:gal_outside}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+% \includegraphics[width=\textwidth]{figures/gallery_blur.jpg}
+\TBD{gallery\_blur}
+\caption{Motion blur: worst frames per method. \TBD{one sentence}}
+\label{fig:gal_blur}
+\end{figure*}

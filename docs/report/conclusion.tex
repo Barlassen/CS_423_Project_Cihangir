@@ -1,0 +1,38 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We compared two classical and two learned document localization methods
+under one protocol on three test sets: held-out SmartDoc documents, ten
+MIDV-500 document types covering all capture conditions, and phone photos
+taken on our campus.
+
+\paragraph{Main findings}
+\TBD{One or two sentences per finding, each backed by a table or figure:}
+\begin{itemize}
+\item \TBD{Accuracy on SmartDoc: best learned model (mean $\JIdoc$ over
+  seeds) compared with \Mone and \Mtwo.}
+\item \TBD{Generalization: change in $\JI$ from SmartDoc to MIDV-500 and to
+  the campus set for each family.}
+\item \TBD{Where geometry breaks: the categories of Section~\ref{sec:errors}
+  in which the classical methods fail, and whether the learned methods fail
+  in the same ones.}
+\item \TBD{Cost: CPU time per frame and model size, and what accuracy each
+  millisecond buys.}
+\end{itemize}
+
+\paragraph{Project goals}
+\TBD{Whether each goal from the proposal was met: all four methods evaluated
+on all test sets under one protocol; best learned model at $\JIdoc\ge0.95$ on
+the SmartDoc test split; at least three failure modes shown with examples;
+CPU latency for every method.}
+
+\paragraph{Limitations}
+The SmartDoc test split contains new documents but the same five backgrounds
+as the training split, so it does not measure generalization to new scenes;
+MIDV-500 and the campus set are meant to cover that. We use ten of the fifty
+MIDV-500 document types. The classical thresholds were tuned on SmartDoc
+only. All times were measured on a single machine. \TBD{Size of the campus set
+and any other limitation that shows up in the results.}
+
+\paragraph{Future work}
+\TBD{Directions suggested by the error analysis.}

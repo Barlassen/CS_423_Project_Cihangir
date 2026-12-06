@@ -1,0 +1,12 @@
+{
+  "canny_high": 30.0,
+  "hough_threshold": 50,
+  "mean_ji": 0.7999544675247525,
+  "frac_ji_ge_0.9": 0.6653465346534654,
+  "mean_corner_err": 0.10184556958419959,
+  "failures": 24,
+  "n": 505,
+  "split": "smartdoc:val",
+  "every_nth": 10,
+  "criterion": "mean_ji"
+}

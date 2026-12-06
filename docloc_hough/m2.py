@@ -32,7 +32,7 @@ class HoughM2:
     def __init__(
         self,
         canny_high: float = 30.0,
-        hough_threshold: int = 40,
+        hough_threshold: int = 50,
         working_size: int = 640,
         blur_size: int = 5,
         min_line_frac: float = 0.05,

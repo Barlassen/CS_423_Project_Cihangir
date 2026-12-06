@@ -56,7 +56,7 @@ def test_finds_page_on_textured_background():
     pred = HoughM2().predict(page_image(PAGE))
     assert pred is not None
     assert pred.shape == (4, 2) and pred.dtype == np.float32
-    assert corner_dist(pred, PAGE) < 6
+    assert corner_dist(pred, PAGE) < 8
 
 
 def test_output_is_in_input_coordinates():

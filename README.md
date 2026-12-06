@@ -116,7 +116,10 @@ copies of these files.
 All numbers below come from files in `results/`. JI is computed in the
 document frame on SmartDoc and in image coordinates on MIDV-500. Corner error
 is the mean corner distance divided by the page diagonal, over frames with a
-detection. Times are CPU, single-threaded OpenCV, Apple M2.
+detection. Times are the `time_ms` of the evaluation run (CPU, single-threaded
+OpenCV, Apple M2); the timing used in the report is a separate run over 500
+SmartDoc test frames (`results/cpu_timing.md` in CS_423_Project_Barlas), where
+M2 takes 14.0 ms per frame on one thread.
 
 ### Tuning (`results/m2_tuning/`)
 
@@ -175,8 +178,9 @@ From `breakdown.md`. On MIDV-500 the learned methods predict quadrilaterals
 that are too small (median area ratio 0.39 ± 0.14 for M3 and 0.20 ± 0.03 for
 M4) and 21.8 ± 8.5% of the M4 predictions are not convex, while M1 predicts
 more than twice the card area in 72.0% of its detections
-(`prediction_shapes.md`). Blurred frames do not score lower than the rest of
-SmartDoc, so blur is not treated as a failure mode.
+(`prediction_shapes.md`). On the blurred SmartDoc frames every method scores
+within 0.06 of its result on the whole set, so blur is not treated as a failure
+mode.
 
 ## Report
 

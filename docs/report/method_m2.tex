@@ -112,8 +112,8 @@ its selected value (dotted line).}
 On the SmartDoc test split (5{,}055 frames) \Mtwo reaches a mean $\JIdoc$ of
 0.767, with 67.3\% of the frames at $\JIdoc\ge0.9$ and a mean corner error of
 0.105 of the page diagonal over the frames with a detection. It finds no
-quadrilateral in 496 frames. The median CPU time is 9.3\,ms per frame (mean
-10.4\,ms). The overall mean is slightly below that of \Mone (0.782), but the
+quadrilateral in 496 frames. Measured on its own with one CPU thread, it
+needs 14.0\,ms per frame (Table~\ref{tab:timing}). The overall mean is slightly below that of \Mone (0.782), but the
 two methods fail in different places. On backgrounds 01 to 03 \Mtwo is more
 accurate than \Mone (0.910, 0.880 and 0.938 against 0.861, 0.733 and 0.921),
 and when it returns a quadrilateral the corners are close: on background~02
@@ -134,7 +134,8 @@ weakest (0.305 and 0.386), although corners outside the image are allowed by
 construction. In the worst of these frames we inspected, the document lies
 almost or entirely outside the image, so there is no visible side to
 support a line, and \Mtwo picks another rectangular structure in the scene.
-The median time on MIDV-500 is 26.1\,ms per frame, higher than on SmartDoc.
+In the evaluation runs the median time per frame was 26.1\,ms on MIDV-500
+against 9.3\,ms on SmartDoc, so the search costs more in the MIDV-500 scenes.
 The campus set has not been collected yet, so its result is \TBD{value}.
 
 Like \Mone, the method has no learned parameters and therefore no model file.

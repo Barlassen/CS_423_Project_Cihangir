@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Mean $\JI$ of the failure categories split by test set, motion blur without the frames of the other categories, and MIDV-500 frames by the share of the page area inside the image. Mean $\pm$ std over seeds for M3 (3 seeds), M4 (3 seeds).}
+\label{tab:breakdown}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Subset & $n$ & M1 & M2 & M3 & M4 \\
+\midrule
+Low page-background contrast, SmartDoc & 734 & 0.382 & 0.261 & \textbf{\boldmath$0.953 \pm 0.006$} & $0.864 \pm 0.029$ \\
+Low page-background contrast, MIDV-500 & 298 & 0.295 & \textbf{0.324} & $0.226 \pm 0.117$ & $0.079 \pm 0.024$ \\
+Cluttered background, MIDV-500 & 600 & 0.078 & \textbf{0.761} & $0.189 \pm 0.100$ & $0.189 \pm 0.023$ \\
+Hand occlusion, MIDV-500 & 600 & 0.365 & \textbf{0.688} & $0.504 \pm 0.134$ & $0.361 \pm 0.052$ \\
+Corners outside the frame, MIDV-500 & 888 & 0.259 & \textbf{0.375} & $0.213 \pm 0.088$ & $0.102 \pm 0.022$ \\
+Motion blur, SmartDoc & 506 & 0.792 & 0.714 & \textbf{\boldmath$0.984 \pm 0.001$} & $0.950 \pm 0.016$ \\
+Motion blur, MIDV-500 & 298 & 0.273 & \textbf{0.397} & $0.230 \pm 0.062$ & $0.138 \pm 0.025$ \\
+Motion blur, no other category, SmartDoc & 421 & 0.883 & 0.830 & \textbf{\boldmath$0.991 \pm 0.000$} & $0.958 \pm 0.018$ \\
+Motion blur, no other category, MIDV-500 & 53 & 0.298 & \textbf{0.905} & $0.459 \pm 0.034$ & $0.363 \pm 0.065$ \\
+MIDV-500, page fully in view & 2385 & 0.237 & \textbf{0.806} & $0.468 \pm 0.094$ & $0.328 \pm 0.070$ \\
+MIDV-500, page 50-99\% in view & 524 & \textbf{0.293} & 0.280 & $0.233 \pm 0.096$ & $0.083 \pm 0.016$ \\
+MIDV-500, page 1-50\% in view & 68 & \textbf{0.093} & 0.011 & $0.065 \pm 0.008$ & $0.004 \pm 0.001$ \\
+MIDV-500, page out of view & 23 & \textbf{0.000} & \textbf{0.000} & \textbf{\boldmath$0.000 \pm 0.000$} & \textbf{\boldmath$0.000 \pm 0.000$} \\
+\bottomrule
+\end{tabular}
+\end{table*}

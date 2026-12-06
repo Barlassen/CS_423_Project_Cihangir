@@ -11,6 +11,7 @@ import math
 import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 GROUP_KEYS = {"smartdoc": "background", "midv500": "condition", "campus": "surface"}
@@ -219,7 +220,8 @@ def _table_cells(table: dict, latex: bool) -> list[list[str]]:
         for m in methods:
             text = format_value(mean_row[m], std_row[m], metric, latex)
             if latex and m in best:
-                text = r"\textbf{" + text + "}"
+                # \boldmath so that values in math mode are bold too
+                text = r"\textbf{" + (r"\boldmath" if text.startswith("$") else "") + text + "}"
             elif not latex and m in best:
                 text = f"**{text}**"
             cells.append(text)
@@ -240,16 +242,18 @@ def latex_escape(text: str) -> str:
 
 
 def to_latex(header: list[str], rows: list[list[str]], caption: str, label: str,
-             rule_before_last: bool = True) -> str:
-    cols = "l" + "r" * (len(header) - 1)
-    out = [r"\begin{table}[t]", r"\centering", r"\caption{" + caption + "}", r"\label{" + label + "}",
+             rule_before_last: bool = True, wide: bool = False) -> str:
+    cols = "@{}l" + "r" * (len(header) - 1) + "@{}"
+    env = "table*" if wide else "table"
+    out = [r"\begin{%s}[t]" % env, r"\centering", r"\caption{" + caption + "}", r"\label{" + label + "}",
+           r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
            r"\begin{tabular}{" + cols + "}", r"\toprule",
            " & ".join(header) + r" \\", r"\midrule"]
     for i, r in enumerate(rows):
         if rule_before_last and i == len(rows) - 1 and len(rows) > 1:
             out.append(r"\midrule")
         out.append(" & ".join(r) + r" \\")
-    out += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    out += [r"\bottomrule", r"\end{tabular}", r"\end{%s}" % env]
     return "\n".join(out) + "\n"
 
 
@@ -332,7 +336,7 @@ def overall_table(agg: pd.DataFrame) -> tuple[str, str] | None:
 
 
 def subset_table(results: pd.DataFrame, subsets: dict[str, set], metric: str = "mean_ji",
-                 caption: str = "", label: str = "tab:subsets") -> tuple[str, str] | None:
+                 caption: str = "", label: str = "tab:subsets", wide: bool = False) -> tuple[str, str] | None:
     """Rows = named frame subsets (sets of sample_id), columns = methods."""
     stats = []
     for name, ids in subsets.items():
@@ -362,7 +366,7 @@ def subset_table(results: pd.DataFrame, subsets: dict[str, set], metric: str = "
         r[0] = latex_escape(r[0])
     note = _seed_note(agg)
     tex = to_latex(["Subset", "$n$"] + labels, rows, (caption + " " + note).strip(), label,
-                   rule_before_last=False)
+                   rule_before_last=False, wide=wide)
     return md, tex
 
 
@@ -418,3 +422,83 @@ def per_frame_by_method(results: pd.DataFrame) -> pd.DataFrame:
     keep = ["dataset", "background", "condition", "surface", "doc_type", "ji", "corner_err", "ok",
             "shown_run", "ji_shown"] + corner_cols
     return out[keep].reset_index()
+
+
+def _is_convex(q: np.ndarray) -> bool:
+    edges = np.roll(q, -1, axis=0) - q
+    cross = edges[:, 0] * np.roll(edges, -1, axis=0)[:, 1] - edges[:, 1] * np.roll(edges, -1, axis=0)[:, 0]
+    return bool(np.all(cross > 0) or np.all(cross < 0))
+
+
+def _area(q: np.ndarray) -> float:
+    x, y = q[:, 0], q[:, 1]
+    return 0.5 * abs(float(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1))))
+
+
+def shape_stats(results: pd.DataFrame, gt: dict) -> pd.DataFrame:
+    """Shape of the predicted quadrilaterals per run and dataset.
+
+    Share of detections that are not convex (concave or self-intersecting), and
+    the area of the prediction relative to the ground truth (median, share below
+    half and above twice). `gt` maps sample_id to the (4, 2) ground-truth corners.
+    """
+    corner_cols = [f"p{a}{i}" for i in range(4) for a in "xy"]
+    rows = []
+    for (method, run, seed, dataset), part in results.groupby(["method", "run", "seed", "dataset"]):
+        convex, ratio = [], []
+        for sid, values in zip(part["sample_id"], part[corner_cols].to_numpy(float)):
+            if sid not in gt or not np.all(np.isfinite(values)):
+                continue
+            q = values.reshape(4, 2)
+            convex.append(_is_convex(q))
+            g = _area(np.asarray(gt[sid], float))
+            if g > 0:
+                ratio.append(_area(q) / g)
+        if not convex:
+            continue
+        ratio = np.array(ratio)
+        rows.append({"method": method, "run": run, "seed": seed, "dataset": dataset,
+                     "detections": len(convex), "non_convex": 1 - float(np.mean(convex)),
+                     "area_ratio_median": float(np.median(ratio)),
+                     "area_below_half": float(np.mean(ratio < 0.5)),
+                     "area_above_twice": float(np.mean(ratio > 2.0))})
+    return pd.DataFrame(rows)
+
+
+def shape_table(stats: pd.DataFrame) -> tuple[str, str, pd.DataFrame]:
+    """Mean (and std over seeds) of the shape statistics per method and dataset."""
+    cols = ["detections", "non_convex", "area_ratio_median", "area_below_half", "area_above_twice"]
+    agg = stats.groupby(["method", "dataset"])[cols].agg(["mean", "std"])
+    agg.columns = [f"{c}_{s}" for c, s in agg.columns]
+    agg = agg.reset_index()
+
+    order = {d: i for i, d in enumerate(GROUP_KEYS)}
+    agg = agg.sort_values(["dataset", "method"], key=lambda c: c.map(order) if c.name == "dataset" else c)
+
+    def cell(r, c, pct, latex):
+        k = 100.0 if pct else 1.0
+        d = 1 if pct else 2
+        text = f"{r[c + '_mean'] * k:.{d}f}"
+        if not math.isnan(r[c + "_std"]):
+            text = f"${text} \\pm {r[c + '_std'] * k:.{d}f}$" if latex else f"{text} ± {r[c + '_std'] * k:.{d}f}"
+        return text
+
+    def rows(latex):
+        out = []
+        for _, r in agg.iterrows():
+            out.append([DATASET_TITLES.get(r["dataset"], r["dataset"]), method_label(r["method"]),
+                        f"{r['detections_mean']:.0f}", cell(r, "non_convex", True, latex),
+                        cell(r, "area_ratio_median", False, latex), cell(r, "area_below_half", True, latex),
+                        cell(r, "area_above_twice", True, latex)])
+        return out
+
+    header = ["Set", "Method", "detections", "non-convex (%)", "median area ratio",
+              "area < 0.5 GT (%)", "area > 2 GT (%)"]
+    md = to_markdown(header, rows(False))
+    tex_header = ["Set", "Method", "Det.", r"Non-convex (\%)", "Area ratio", r"$<0.5$ (\%)", r"$>2$ (\%)"]
+    caption = (r"Shape of the predicted quadrilaterals: number of detections, share of non-convex "
+               r"(concave or self-intersecting) predictions, median ratio of predicted to ground-truth "
+               r"area, and share of predictions with less than half or more than twice the "
+               r"ground-truth area. Mean $\pm$ std over seeds for the learned methods.")
+    tex = to_latex(tex_header, rows(True), caption, "tab:shapes", rule_before_last=False)
+    return md, tex, agg

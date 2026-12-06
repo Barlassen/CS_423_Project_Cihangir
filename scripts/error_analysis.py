@@ -9,8 +9,13 @@ results/error_analysis/ by default:
     overall.{md,tex}                        all test sets, one row per method
     <dataset>_<group>_<metric>.{md,tex}     JI by background / condition / surface
     categories.{md,tex}, categories.json    JI per failure category
+    breakdown.{md,tex}, breakdown.json      categories split by test set, blur alone,
+                                            MIDV-500 by share of the page in view
+    prediction_shapes.{md,tex,csv}          convexity and relative area of the predictions
+    prediction_shapes_runs.csv              the same per run
     gallery_<category>.jpg, gallery_frames.json
     frame_features.csv                      contrast / sharpness per frame (cache)
+    feature_summary.{md,csv}                median contrast / sharpness per group
 """
 from __future__ import annotations
 
@@ -20,7 +25,10 @@ import os
 import sys
 from pathlib import Path
 
+import pandas as pd
+
 from docloc_analysis import gallery, tables
+from docloc_analysis.tables import DATASET_TITLES
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -36,6 +44,64 @@ def load_samples(datasets, root) -> dict:
         except FileNotFoundError as e:
             print(f"No images for {d}: {e}")
     return samples
+
+
+# Share of the page inside the image, for MIDV-500 frames.
+VISIBILITY_BINS = [
+    ("page fully in view", 0.99, 1.01),
+    ("page 50-99% in view", 0.5, 0.99),
+    ("page 1-50% in view", 0.01, 0.5),
+    ("page out of view", -0.01, 0.01),
+]
+
+
+def breakdown_subsets(frames, categories, samples, features) -> tuple[dict, dict]:
+    """Frame subsets that separate the effects mixed in the categories.
+
+    Each category is split by test set, motion blur is also taken without the
+    frames of the other categories, and MIDV-500 frames are binned by the share
+    of the page that lies inside the image.
+    """
+    dataset_of = dict(zip(frames["sample_id"], frames["dataset"]))
+    subsets = {}
+    others = set().union(*(ids for c, ids in categories.items() if c != "blur"))
+    named = list(categories.items())
+    named.append(("blur_only", categories.get("blur", set()) - others))
+    for cat, ids in named:
+        label = gallery.CATEGORIES.get(cat, "Motion blur, no other category")
+        for d in DATASET_TITLES:
+            part = {i for i in ids if dataset_of.get(i) == d}
+            if part:
+                subsets[f"{label}, {DATASET_TITLES[d]}"] = part
+
+    fractions = {}
+    if features is not None and not features.empty:
+        size = features.drop_duplicates("sample_id").set_index("sample_id")[["width", "height"]]
+        for sid, ds in dataset_of.items():
+            if ds == "midv500" and sid in samples and sid in size.index:
+                w, h = size.loc[sid]
+                fractions[sid] = gallery.visible_fraction(samples[sid].corners, int(w), int(h))
+    for name, lo, hi in VISIBILITY_BINS:
+        ids = {s for s, v in fractions.items() if lo <= v < hi}
+        if ids:
+            subsets[f"MIDV-500, {name}"] = ids
+    return subsets, fractions
+
+
+def feature_summary(frames, features, categories) -> pd.DataFrame:
+    """Median contrast and sharpness per group, and how many frames of each group
+    fall into the low contrast and blur categories."""
+    df = frames.merge(features[["sample_id", "contrast", "sharpness"]], on="sample_id")
+    df["group"] = [r.background if r.dataset == "smartdoc" else r.condition for r in df.itertuples()]
+    rows = []
+    for (dataset, group), part in df.groupby(["dataset", "group"]):
+        ids = set(part["sample_id"])
+        rows.append({"dataset": dataset, "group": group, "n": len(part),
+                     "contrast_median": part["contrast"].median(),
+                     "sharpness_median": part["sharpness"].median(),
+                     "low_contrast_frames": len(ids & categories["low_contrast"]),
+                     "blur_frames": len(ids & categories["blur"])})
+    return pd.DataFrame(rows)
 
 
 def main(argv=None) -> int:
@@ -98,13 +164,49 @@ def main(argv=None) -> int:
             (out / f"categories.{ext}").write_text(text)
         print(f"Wrote {out / 'categories.md'}")
 
+    if features is not None and not features.empty:
+        summary = feature_summary(frames, features, categories)
+        summary.to_csv(out / "feature_summary.csv", index=False, float_format="%.4g")
+        cols = list(summary.columns)
+        (out / "feature_summary.md").write_text(tables.to_markdown(
+            cols, [[f"{v:.4g}" if isinstance(v, float) else str(v) for v in r] for r in summary.itertuples(index=False)]))
+
+    subsets, fractions = breakdown_subsets(frames, categories, samples, features)
+    table = tables.subset_table(
+        results, subsets, caption=r"Mean $\JI$ of the failure categories split by test set, motion "
+        r"blur without the frames of the other categories, and MIDV-500 frames by the share of the "
+        r"page area inside the image.", label="tab:breakdown", wide=True)
+    if table:
+        for text, ext in zip(table, ("md", "tex")):
+            (out / f"breakdown.{ext}").write_text(text)
+        print(f"Wrote {out / 'breakdown.md'}")
+    with open(out / "breakdown.json", "w") as f:
+        json.dump({
+            "counts": {name: len(ids) for name, ids in subsets.items()},
+            "midv500_visible_fraction_mean": (sum(fractions.values()) / len(fractions)) if fractions else None,
+        }, f, indent=2)
+
+    if samples:
+        shapes = tables.shape_stats(results, {sid: s.corners for sid, s in samples.items()})
+        shapes.to_csv(out / "prediction_shapes_runs.csv", index=False, float_format="%.6g")
+        md, tex, agg = tables.shape_table(shapes)
+        (out / "prediction_shapes.md").write_text(md)
+        (out / "prediction_shapes.tex").write_text(tex)
+        agg.to_csv(out / "prediction_shapes.csv", index=False, float_format="%.6g")
+        print(f"Wrote {out / 'prediction_shapes.md'}")
+
     if not args.no_gallery:
         if not samples:
             print("No images found, galleries skipped")
         else:
             size = (args.tile_width, round(args.tile_width * 0.75))
-            gallery.write_galleries(results, categories, samples, reader, out, k=args.per_method,
-                                    tile_size=size, fmt=args.format)
+            # Frames without a visible page score 0 for every method and fill the
+            # outside gallery, so it is also drawn for frames with most of the page in view.
+            shown = dict(categories)
+            shown["outside_visible"] = {s for s in categories["outside"] if fractions.get(s, 0.0) >= 0.5}
+            titles = {"outside_visible": "Corners outside the frame, at least half of the page in view"}
+            gallery.write_galleries(results, shown, samples, reader, out, k=args.per_method,
+                                    tile_size=size, fmt=args.format, titles=titles)
     return 0
 
 

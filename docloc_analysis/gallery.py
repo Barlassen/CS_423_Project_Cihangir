@@ -80,6 +80,17 @@ def frame_features(image: np.ndarray, gt: np.ndarray) -> dict:
     return {"width": w, "height": h, "gt_outside": outside, "contrast": contrast, "sharpness": sharpness}
 
 
+def visible_fraction(gt: np.ndarray, width: int, height: int) -> float:
+    """Share of the ground-truth page area that lies inside the image."""
+    gt = np.asarray(gt, dtype=np.float32).reshape(4, 2)
+    area = abs(cv2.contourArea(gt))
+    if area <= 0:
+        return math.nan
+    rect = np.array([[0, 0], [width, 0], [width, height], [0, height]], np.float32)
+    inter, _ = cv2.intersectConvexConvex(gt, rect)
+    return float(min(1.0, max(0.0, inter) / area))
+
+
 def compute_features(samples, reader, cache_path=None, progress: bool = True) -> pd.DataFrame:
     """Features for every sample, reusing rows already stored in `cache_path`."""
     cached = pd.DataFrame()
@@ -294,7 +305,8 @@ def save_compact(path, image: np.ndarray, max_bytes: int = 1_000_000) -> Path:
 
 
 def write_galleries(results: pd.DataFrame, categories: dict[str, set], samples: dict, reader,
-                    out_dir, k: int = 4, tile_size=(320, 240), fmt: str = "jpg") -> dict:
+                    out_dir, k: int = 4, tile_size=(320, 240), fmt: str = "jpg",
+                    titles: dict | None = None) -> dict:
     """One grid per category: a row per method with its k worst frames. Every tile
     shows the GT and the predictions of all methods. Returns what was picked."""
     out_dir = Path(out_dir)
@@ -333,7 +345,7 @@ def write_galleries(results: pd.DataFrame, categories: dict[str, set], samples: 
                 rows.append((m, tiles))
         if not rows:
             continue
-        title = f"{CATEGORIES.get(cat, cat)} ({len(ids)} frames)"
+        title = f"{(titles or {}).get(cat) or CATEGORIES.get(cat, cat)} ({len(ids)} frames)"
         grid = build_grid(title, rows, colors, tile_size)
         path = save_compact(out_dir / f"gallery_{cat}.{fmt}", grid)
         print(f"Wrote {path} ({path.stat().st_size / 1e6:.2f} MB)")

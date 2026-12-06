@@ -143,6 +143,13 @@ def test_frame_features():
     assert not gallery.frame_features(image, outside)["gt_outside"]
 
 
+def test_visible_fraction():
+    assert gallery.visible_fraction(GT, 320, 240) == pytest.approx(1.0)
+    assert gallery.visible_fraction(GT + [160, 0], 320, 240) == pytest.approx(0.5)
+    assert gallery.visible_fraction(GT + [400, 0], 320, 240) == 0.0
+    assert gallery.visible_fraction(GT[::-1].copy(), 320, 240) == pytest.approx(1.0)
+
+
 def test_assign_categories():
     frames = pd.DataFrame(frame_list(), columns=["sample_id", "dataset", "background", "condition"])
     features = pd.DataFrame({
@@ -229,3 +236,5 @@ def test_script_tables_only(final_dir, tmp_path):
     assert (out / "overall.md").exists() and (out / "categories.tex").exists()
     counts = json.loads((out / "categories.json").read_text())["counts"]
     assert counts["clutter"] == 2 and counts["blur"] == 0
+    breakdown = json.loads((out / "breakdown.json").read_text())["counts"]
+    assert breakdown["Low page-background contrast, SmartDoc"] == 3

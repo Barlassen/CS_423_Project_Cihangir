@@ -95,12 +95,21 @@ learned methods). The script writes to `results/error_analysis/`:
   condition, campus surface), with mean ± std over seeds for the learned methods
 - `categories.{md,tex,json}`: mean JI per failure category (low contrast,
   clutter, hand occlusion, corners outside the frame, motion blur)
+- `breakdown.{md,tex,json}`: the categories split by test set, blurred frames
+  outside the other categories, and MIDV-500 frames binned by the share of the
+  page area inside the image
+- `prediction_shapes.{md,tex,csv}`: share of non-convex predictions and
+  predicted area relative to the ground truth, per method and test set
+- `feature_summary.{md,csv}`: median contrast and sharpness per background /
+  condition
 - `gallery_<category>.jpg`: worst frames per method, with the ground truth and
-  all predictions drawn
+  all predictions drawn; `gallery_outside_visible.jpg` repeats the outside
+  category for frames with at least half of the page in view
 
 The image measurements for the categories are cached in
-`frame_features.csv`. `--no-gallery` writes the tables only. The final error
-analysis is run once the learned methods are evaluated.
+`frame_features.csv`. `--no-gallery` writes the tables only. The report
+tables and figures in `docs/report/tables/` and `docs/report/figures/` are
+copies of these files.
 
 ## Results
 
@@ -147,7 +156,31 @@ KA 0.931, HS 0.518, HA 0.858, PS 0.305, PA 0.386, CS 0.653, CA 0.870.
 
 M2 has no learned parameters and no model file.
 
+### Error analysis (`results/error_analysis/`)
+
+Run on the final results of all four methods (`m1`, `m2`, three seeds each of
+`m3` and `m4`). Learned methods: mean ± std over seeds. Campus is not
+included because the photos have not been collected yet.
+
+| Subset | Frames | M1 | M2 | M3 | M4 |
+|---|---:|---:|---:|---:|---:|
+| Low contrast, SmartDoc | 734 | 0.382 | 0.261 | 0.953 ± 0.006 | 0.864 ± 0.029 |
+| Clutter (CS/CA) | 600 | 0.078 | 0.761 | 0.189 ± 0.100 | 0.189 ± 0.023 |
+| Hand (HS/HA) | 600 | 0.365 | 0.688 | 0.504 ± 0.134 | 0.361 ± 0.052 |
+| Corners outside the frame | 888 | 0.259 | 0.375 | 0.213 ± 0.088 | 0.102 ± 0.022 |
+| MIDV-500, page fully in view | 2,385 | 0.237 | 0.806 | 0.468 ± 0.094 | 0.328 ± 0.070 |
+| MIDV-500, page 50-99% in view | 524 | 0.293 | 0.280 | 0.233 ± 0.096 | 0.083 ± 0.016 |
+
+From `breakdown.md`. On MIDV-500 the learned methods predict quadrilaterals
+that are too small (median area ratio 0.39 ± 0.14 for M3 and 0.20 ± 0.03 for
+M4) and 21.8 ± 8.5% of the M4 predictions are not convex, while M1 predicts
+more than twice the card area in 72.0% of its detections
+(`prediction_shapes.md`). Blurred frames do not score lower than the rest of
+SmartDoc, so blur is not treated as a failure mode.
+
 ## Report
 
 `docs/report/` holds the LaTeX sections for M2, the error analysis and the
-conclusion. They use the preamble and `references.bib` from docloc-core.
+conclusion, with their tables in `tables/` and figures in `figures/`. They use
+the preamble and `references.bib` from docloc-core and refer to the results
+section and tables of CS_423_Project_Barlas.

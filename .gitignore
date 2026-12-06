@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Data, weights and large outputs (kept outside the repo)
+data/
+weights/
+cache/
+*.pt
+*.pth
+*.onnx
+*.npz
+*.npy
+*.zip
+*.tar.gz
+*.tif
+*.tiff
+*.jpg
+*.jpeg
+!docs/report/figures/*.jpg
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.toc
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Uncompressed per-frame outputs (commit the .csv.gz instead)
+results/**/per_frame.csv

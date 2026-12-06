@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docloc-hough-analysis"
+version = "0.1.0"
+description = "Hough quadrilateral search (M2) and result analysis for document localization"
+requires-python = ">=3.10"
+dependencies = [
+    "docloc-core @ git+https://github.com/Barlassen/CS_423_Project_Gursel.git",
+    "numpy",
+    "opencv-python-headless",
+    "pandas",
+    "matplotlib",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["docloc_hough*", "docloc_analysis*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

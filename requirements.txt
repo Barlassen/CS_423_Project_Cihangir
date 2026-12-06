@@ -1,0 +1,7 @@
+docloc-core @ git+https://github.com/Barlassen/CS_423_Project_Gursel.git
+numpy
+opencv-python-headless
+pandas
+matplotlib
+tqdm
+pytest

@@ -227,6 +227,41 @@ def test_galleries_from_synthetic_images(final_dir, tmp_path):
     assert saved["clutter"]["m3"][0]["shown_run"] == "m3_s0"
 
 
+def test_focus_window_has_tile_aspect_and_covers_quads():
+    gt = np.array([[100, 300], [300, 300], [300, 700], [100, 700]], float)
+    x0, y0, x1, y1 = gallery.focus_window([gt, None], 1080, 1920, aspect=2.0)
+    assert (x1 - x0) / (y1 - y0) == pytest.approx(2.0)
+    assert x0 <= 100 and x1 >= 300 and y0 <= 300 and y1 >= 700
+    # a corner far outside the image is cut at the padding limit
+    far = gt + [[0, 0], [5000, 0], [0, 0], [0, 0]]
+    x0, _, x1, _ = gallery.focus_window([far], 1080, 1920, aspect=2.0, max_pad=0.5)
+    assert x1 < 2.0 * 1080
+
+
+def test_overview_one_tile_per_category_and_method(final_dir, tmp_path):
+    results = tables.load_results(final_dir)
+    image = np.full((240, 320, 3), 90, np.uint8)
+    cv2.fillPoly(image, [GT.astype(np.int32)], (240, 240, 240))
+    samples = {sid: Sample(sid, ds, "test", "", GT) for sid, ds, _, _ in frame_list()}
+    frames = results.drop_duplicates("sample_id")[["sample_id", "dataset", "background", "condition"]]
+    cats, _ = gallery.assign_categories(frames)
+
+    path = tmp_path / "overview.jpg"
+    picked = gallery.write_overview(results, cats, samples, lambda s: image, path,
+                                    rows={"low_contrast": "Low contrast", "clutter": "Clutter"},
+                                    tile_size=(270, 122), gap=4)
+    figure = cv2.imread(str(path))
+    assert figure is not None and path.stat().st_size < 1_000_000
+    # label column + 2 methods, header + 2 rows
+    assert figure.shape[1] == 24 + 2 * (4 + 270)
+    assert figure.shape[0] == 22 + 2 * (4 + 122)
+    # same first pick as the per-category gallery
+    assert picked["clutter"]["m1"]["sample_id"] == "01_alb_id_CA01_01"
+    assert picked["clutter"]["m3"]["shown_run"] == "m3_s0"
+    assert gallery.short_id("background05_letter005_0038", "smartdoc") == "bg05"
+    assert gallery.short_id("21_esp_id_old_PA21_03", "midv500") == "PA21"
+
+
 def test_script_tables_only(final_dir, tmp_path):
     out = tmp_path / "ea"
     proc = subprocess.run([sys.executable, str(REPO / "scripts" / "error_analysis.py"), "--runs", str(final_dir),

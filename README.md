@@ -106,10 +106,22 @@ learned methods). The script writes to `results/error_analysis/`:
   all predictions drawn; `gallery_outside_visible.jpg` repeats the outside
   category for frames with at least half of the page in view
 
+With `--overview PATH` the script also draws one compact figure with a row
+per category (low contrast, clutter, hand, corners outside the frame with at
+least half of the page in view) and a column per method; each tile is the worst
+frame of that method, with the ground truth and that method's prediction
+(lowest seed for the learned methods). The picked frames are written to
+`gallery_overview_frames.json`. The report figure is made with
+
+```bash
+python scripts/error_analysis.py --runs ~/CS423/results/final \
+    --overview docs/report/figures/gallery_overview.jpg
+```
+
 The image measurements for the categories are cached in
 `frame_features.csv`. `--no-gallery` writes the tables only. The report
-tables and figures in `docs/report/tables/` and `docs/report/figures/` are
-copies of these files.
+tables in `docs/report/tables/` are copies of these files; the per-category
+galleries stay in `results/error_analysis/` and are not used in the report.
 
 ## Results
 

@@ -14,6 +14,7 @@ results/error_analysis/ by default:
     prediction_shapes.{md,tex,csv}          convexity and relative area of the predictions
     prediction_shapes_runs.csv              the same per run
     gallery_<category>.jpg, gallery_frames.json
+    gallery_overview_frames.json            frames of the --overview figure
     frame_features.csv                      contrast / sharpness per frame (cache)
     feature_summary.{md,csv}                median contrast / sharpness per group
 """
@@ -117,6 +118,10 @@ def main(argv=None) -> int:
     ap.add_argument("--tile-width", type=int, default=320)
     ap.add_argument("--format", choices=["jpg", "png"], default="jpg")
     ap.add_argument("--no-gallery", action="store_true", help="tables only")
+    ap.add_argument("--overview", default=None, metavar="PATH",
+                    help="also write one compact figure to PATH: a row per category, a column per "
+                         "method, each tile the worst frame of that method")
+    ap.add_argument("--overview-tile-width", type=int, default=540)
     ap.add_argument("--no-features", action="store_true",
                     help="skip the image measurements (contrast, sharpness, GT outside the image)")
     args = ap.parse_args(argv)
@@ -207,6 +212,12 @@ def main(argv=None) -> int:
             titles = {"outside_visible": "Corners outside the frame, at least half of the page in view"}
             gallery.write_galleries(results, shown, samples, reader, out, k=args.per_method,
                                     tile_size=size, fmt=args.format, titles=titles)
+            if args.overview:
+                tile = (args.overview_tile_width, round(args.overview_tile_width * 245 / 540))
+                picked = gallery.write_overview(results, shown, samples, reader, args.overview,
+                                                tile_size=tile)
+                with open(out / "gallery_overview_frames.json", "w") as f:
+                    json.dump(picked, f, indent=2)
     return 0
 
 

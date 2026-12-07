@@ -1,0 +1,106 @@
+{
+  "low_contrast": {
+    "m1": {
+      "sample_id": "background04_tax005_0111",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m1",
+      "ji_shown": 0.0
+    },
+    "m2": {
+      "sample_id": "background05_letter005_0038",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m2",
+      "ji_shown": 0.0
+    },
+    "m3": {
+      "sample_id": "01_alb_id_PS01_02",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m3_s0",
+      "ji_shown": 0.0
+    },
+    "m4": {
+      "sample_id": "21_esp_id_old_PS21_06",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m4_s0",
+      "ji_shown": 0.0
+    }
+  },
+  "clutter": {
+    "m1": {
+      "sample_id": "21_esp_id_old_CA21_29",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m1",
+      "ji_shown": 0.0
+    },
+    "m2": {
+      "sample_id": "31_jpn_drvlic_CS31_28",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m2",
+      "ji_shown": 0.0
+    },
+    "m3": {
+      "sample_id": "06_bra_passport_CS06_21",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m3_s0",
+      "ji_shown": 0.0
+    },
+    "m4": {
+      "sample_id": "31_jpn_drvlic_CS31_28",
+      "ji_mean_over_runs": 0.003182268,
+      "shown_run": "m4_s0",
+      "ji_shown": 0.000760354
+    }
+  },
+  "hand": {
+    "m1": {
+      "sample_id": "01_alb_id_HS01_13",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m1",
+      "ji_shown": 0.0
+    },
+    "m2": {
+      "sample_id": "41_srb_passport_HS41_04",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m2",
+      "ji_shown": 0.0
+    },
+    "m3": {
+      "sample_id": "06_bra_passport_HS06_14",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m3_s0",
+      "ji_shown": 0.0
+    },
+    "m4": {
+      "sample_id": "11_cze_passport_HS11_08",
+      "ji_mean_over_runs": 0.002716071,
+      "shown_run": "m4_s0",
+      "ji_shown": 0.00122467
+    }
+  },
+  "outside_visible": {
+    "m1": {
+      "sample_id": "21_esp_id_old_PA21_09",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m1",
+      "ji_shown": 0.0
+    },
+    "m2": {
+      "sample_id": "21_esp_id_old_PA21_03",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m2",
+      "ji_shown": 0.0
+    },
+    "m3": {
+      "sample_id": "26_hrv_drvlic_PS26_03",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m3_s0",
+      "ji_shown": 0.0
+    },
+    "m4": {
+      "sample_id": "21_esp_id_old_PS21_07",
+      "ji_mean_over_runs": 0.0,
+      "shown_run": "m4_s0",
+      "ji_shown": 0.0
+    }
+  }
+}

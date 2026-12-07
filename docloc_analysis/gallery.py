@@ -353,3 +353,155 @@ def write_galleries(results: pd.DataFrame, categories: dict[str, set], samples: 
     with open(out_dir / "gallery_frames.json", "w") as f:
         json.dump(picked, f, indent=2)
     return picked
+
+
+# Compact overview: one row per category, one column per method, the worst frame
+# of that method only, cropped to the page and the prediction.
+OVERVIEW_ROWS = {
+    "low_contrast": "Low contrast",
+    "clutter": "Clutter",
+    "hand": "Hand",
+    "outside_visible": "Outside frame",
+}
+PRED_COLOR = (40, 40, 230)  # BGR red, the same in every column
+
+
+def focus_window(quads, width: int, height: int, aspect: float, margin: float = 0.15,
+                 max_pad: float = 0.5, min_side: float = 0.3) -> tuple[float, float, float, float]:
+    """Part of the image plane (x0, y0, x1, y1) to show for `quads`.
+
+    The bounding box of the quadrilaterals is limited to the image plus
+    `max_pad` times its size on each side, enlarged by `margin` of its size, made at
+    least `min_side` times the long image side, and widened to `aspect` (w / h)
+    around its center. The window may extend past the image; that part is drawn
+    as padding.
+    """
+    pts = np.concatenate([np.asarray(q, np.float64).reshape(-1, 2) for q in quads if q is not None])
+    x0, y0 = np.maximum(pts.min(axis=0), [-max_pad * width, -max_pad * height])
+    x1, y1 = np.minimum(pts.max(axis=0), [(1 + max_pad) * width, (1 + max_pad) * height])
+    m = margin * max(x1 - x0, y1 - y0)
+    x0, x1, y0, y1 = x0 - m, x1 + m, y0 - m, y1 + m
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    side = min_side * max(width, height)
+    w, h = max(x1 - x0, side, 1.0), max(y1 - y0, side, 1.0)
+    if w / h < aspect:
+        w = h * aspect
+    else:
+        h = w / aspect
+    return cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
+
+
+def draw_focus_tile(image: np.ndarray, gt: np.ndarray, pred: np.ndarray | None,
+                    size: tuple[int, int] = (540, 245), color=PRED_COLOR, **window) -> np.ndarray:
+    """GT (green) and one prediction drawn on the part of the image around them."""
+    h, w = image.shape[:2]
+    tw, th = size
+    x0, y0, x1, y1 = focus_window([gt, pred], w, h, tw / th, **window)
+    s = tw / (x1 - x0)
+    tile = np.full((th, tw, 3), BACKGROUND, np.uint8)
+    interp = cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR
+    scaled = cv2.resize(image, (max(1, round(w * s)), max(1, round(h * s))), interpolation=interp)
+    ix, iy = int(round(-x0 * s)), int(round(-y0 * s))
+    sh, sw = scaled.shape[:2]
+    ax, ay = max(ix, 0), max(iy, 0)
+    bx, by = min(ix + sw, tw), min(iy + sh, th)
+    if bx > ax and by > ay:
+        tile[ay:by, ax:bx] = scaled[ay - iy:by - iy, ax - ix:bx - ix]
+
+    thickness = max(2, round(tw / 180))
+    for q, c in ((gt, GT_COLOR), (pred, color)):
+        if q is None:
+            continue
+        q = (np.asarray(q, np.float64) - [x0, y0]) * s
+        q = np.clip(q, -10 * tw, 10 * tw)
+        cv2.polylines(tile, [np.round(q).astype(np.int32)], True, c, thickness, cv2.LINE_AA)
+    return tile
+
+
+def short_id(sample_id: str, dataset: str) -> str:
+    """Background (SmartDoc) or condition and document number (MIDV-500) of a frame."""
+    if dataset == "smartdoc":
+        return "bg" + sample_id.split("_", 1)[0].replace("background", "")
+    if dataset == "midv500":
+        return sample_id.rsplit("_", 2)[-2]
+    return Path(sample_id).stem[:12]
+
+
+def _put_label(tile: np.ndarray, text: str, scale: float) -> None:
+    thickness = max(1, round(2 * scale))
+    (tw, th), base = cv2.getTextSize(text, FONT, scale, thickness)
+    pad = max(3, round(6 * scale))
+    cv2.rectangle(tile, (0, 0), (tw + 2 * pad, th + base + 2 * pad), (255, 255, 255), -1)
+    cv2.putText(tile, text, (pad, pad + th), FONT, scale, (0, 0, 0), thickness, cv2.LINE_AA)
+
+
+def write_overview(results: pd.DataFrame, categories: dict[str, set], samples: dict, reader, path,
+                   rows: dict | None = None, tile_size: tuple[int, int] = (540, 245), gap: int = 8,
+                   max_bytes: int = 1_000_000) -> dict:
+    """One figure with a row per category and a column per method.
+
+    Each tile is the worst frame of that method in that category (the first
+    pick of `worst_frames`, as in the per-category galleries), with the ground
+    truth and that method's prediction. For learned methods the drawn
+    prediction is the one of the lowest seed and the label gives its JI.
+    Returns the picked frames.
+    """
+    rows = rows or OVERVIEW_ROWS
+    frames = per_frame_by_method(results)
+    methods = sorted(frames["method"].unique())
+    by_method = {m: frames[frames["method"] == m] for m in methods}
+    lookup = frames.set_index(["method", "sample_id"])
+    tw, th = tile_size
+    scale = tw / 540
+
+    def blank(hh, ww):
+        return np.full((hh, ww, 3), 255, np.uint8)
+
+    label_w = round(48 * scale)
+    header_h = round(44 * scale)
+    header = [blank(header_h, label_w)]
+    for m in methods:
+        cell = blank(header_h, tw)
+        text = method_label(m)
+        (w_, h_), _ = cv2.getTextSize(text, FONT, 1.1 * scale, max(1, round(2 * scale)))
+        cv2.putText(cell, text, ((tw - w_) // 2, (header_h + h_) // 2), FONT, 1.1 * scale, (0, 0, 0),
+                    max(1, round(2 * scale)), cv2.LINE_AA)
+        header += [blank(header_h, gap), cell]
+    blocks = [np.hstack(header)]
+
+    picked = {}
+    for cat, title in rows.items():
+        ids = {i for i in categories.get(cat, set()) if i in samples}
+        if not ids:
+            print(f"Overview {cat}: no frames with images, skipped")
+            continue
+        strip = blank(th, th)
+        fs, thick = 0.95 * scale, max(1, round(2 * scale))
+        while cv2.getTextSize(title, FONT, fs, thick)[0][0] > th - 8 and fs > 0.3:
+            fs *= 0.95
+        (w_, h_), _ = cv2.getTextSize(title, FONT, fs, thick)
+        cv2.putText(strip, title, ((th - w_) // 2, (th + h_) // 2), FONT, fs, (0, 0, 0), thick, cv2.LINE_AA)
+        strip = cv2.rotate(strip, cv2.ROTATE_90_COUNTERCLOCKWISE)
+        x = (th - label_w) // 2
+        cells = [strip[:, max(0, x):max(0, x) + label_w]]
+        picked[cat] = {}
+        for m in methods:
+            worst = worst_frames(by_method[m], ids, 1)
+            if not worst:
+                cells += [blank(th, gap), blank(th, tw)]
+                continue
+            sid = worst[0]
+            r = lookup.loc[(m, sid)]
+            pred = _corners(r)
+            tile = draw_focus_tile(reader(samples[sid]), samples[sid].corners, pred, tile_size)
+            ji = float(r["ji_shown"])
+            label = f"JI {ji:.2f}" if pred is not None else "no detection"
+            _put_label(tile, f"{label}  {short_id(sid, r['dataset'])}", 0.85 * scale)
+            cells += [blank(th, gap), tile]
+            picked[cat][m] = {"sample_id": sid, "ji_mean_over_runs": float(r["ji"]),
+                              "shown_run": str(r["shown_run"]), "ji_shown": ji}
+        blocks += [blank(gap, blocks[0].shape[1]), np.hstack(cells)]
+
+    path = save_compact(path, np.vstack(blocks), max_bytes=max_bytes)
+    print(f"Wrote {path} ({path.stat().st_size / 1e6:.2f} MB)")
+    return picked

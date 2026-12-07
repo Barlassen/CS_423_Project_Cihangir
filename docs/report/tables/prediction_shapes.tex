@@ -1,21 +1,24 @@
 \begin{table}[t]
 \centering
-\caption{Shape of the predicted quadrilaterals: number of detections, share of non-convex (concave or self-intersecting) predictions, median ratio of predicted to ground-truth area, and share of predictions with less than half or more than twice the ground-truth area. Mean $\pm$ std over seeds for the learned methods.}
+\caption{Shape of the predicted quadrilaterals: share of non-convex (concave or self-intersecting) predictions, median ratio of predicted to ground-truth area, and share of predictions with less than half or more than twice the ground-truth area. Mean $\pm$ std over seeds for the learned methods.}
 \label{tab:shapes}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrr@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Set & Method & Det. & Non-convex (\%) & Area ratio & $<0.5$ (\%) & $>2$ (\%) \\
+Method & Non-convex (\%) & Area ratio & $<0.5$ (\%) & $>2$ (\%) \\
 \midrule
-SmartDoc & M1 & 5055 & 0.0 & 0.99 & 0.0 & 15.1 \\
-SmartDoc & M2 & 4559 & 0.0 & 0.99 & 2.3 & 6.3 \\
-SmartDoc & M3 & 5055 & $0.0 \pm 0.0$ & $1.00 \pm 0.00$ & $0.0 \pm 0.0$ & $0.0 \pm 0.0$ \\
-SmartDoc & M4 & 5055 & $1.5 \pm 0.4$ & $1.00 \pm 0.00$ & $2.7 \pm 1.0$ & $0.0 \pm 0.0$ \\
-MIDV-500 & M1 & 2166 & 0.0 & 2.49 & 10.8 & 72.0 \\
-MIDV-500 & M2 & 2790 & 0.0 & 0.99 & 11.7 & 2.4 \\
-MIDV-500 & M3 & 2839 & $0.0 \pm 0.0$ & $0.39 \pm 0.14$ & $57.5 \pm 9.8$ & $0.0 \pm 0.0$ \\
-MIDV-500 & M4 & 3000 & $21.8 \pm 8.5$ & $0.20 \pm 0.03$ & $78.9 \pm 8.2$ & $0.0 \pm 0.0$ \\
+\multicolumn{5}{@{}l}{\emph{SmartDoc}} \\
+M1 & 0.0 & 0.99 & 0.0 & 15.1 \\
+M2 & 0.0 & 0.99 & 2.3 & 6.3 \\
+M3 & $0.0 \pm 0.0$ & $1.00 \pm 0.00$ & $0.0 \pm 0.0$ & $0.0 \pm 0.0$ \\
+M4 & $1.5 \pm 0.4$ & $1.00 \pm 0.00$ & $2.7 \pm 1.0$ & $0.0 \pm 0.0$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{MIDV-500}} \\
+M1 & 0.0 & 2.49 & 10.8 & 72.0 \\
+M2 & 0.0 & 0.99 & 11.7 & 2.4 \\
+M3 & $0.0 \pm 0.0$ & $0.39 \pm 0.14$ & $57.5 \pm 9.8$ & $0.0 \pm 0.0$ \\
+M4 & $21.8 \pm 8.5$ & $0.20 \pm 0.03$ & $78.9 \pm 8.2$ & $0.0 \pm 0.0$ \\
 \bottomrule
 \end{tabular}
 \end{table}

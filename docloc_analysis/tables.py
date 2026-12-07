@@ -495,10 +495,22 @@ def shape_table(stats: pd.DataFrame) -> tuple[str, str, pd.DataFrame]:
     header = ["Set", "Method", "detections", "non-convex (%)", "median area ratio",
               "area < 0.5 GT (%)", "area > 2 GT (%)"]
     md = to_markdown(header, rows(False))
-    tex_header = ["Set", "Method", "Det.", r"Non-convex (\%)", "Area ratio", r"$<0.5$ (\%)", r"$>2$ (\%)"]
-    caption = (r"Shape of the predicted quadrilaterals: number of detections, share of non-convex "
-               r"(concave or self-intersecting) predictions, median ratio of predicted to ground-truth "
-               r"area, and share of predictions with less than half or more than twice the "
-               r"ground-truth area. Mean $\pm$ std over seeds for the learned methods.")
-    tex = to_latex(tex_header, rows(True), caption, "tab:shapes", rule_before_last=False)
-    return md, tex, agg
+    # The LaTeX version fits one column: the test set becomes a heading row and
+    # the number of detections is left out (it is in the Markdown version).
+    tex_header = ["Method", r"Non-convex (\%)", "Area ratio", r"$<0.5$ (\%)", r"$>2$ (\%)"]
+    caption = (r"Shape of the predicted quadrilaterals: share of non-convex (concave or "
+               r"self-intersecting) predictions, median ratio of predicted to ground-truth area, and "
+               r"share of predictions with less than half or more than twice the ground-truth area. "
+               r"Mean $\pm$ std over seeds for the learned methods.")
+    lines = [r"\begin{table}[t]", r"\centering", r"\caption{" + caption + "}", r"\label{tab:shapes}",
+             r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
+             r"\begin{tabular}{@{}l" + "r" * (len(tex_header) - 1) + "@{}}", r"\toprule",
+             " & ".join(tex_header) + r" \\"]
+    current = None
+    for r in rows(True):
+        if r[0] != current:
+            current = r[0]
+            lines += [r"\midrule", r"\multicolumn{%d}{@{}l}{\emph{%s}} \\" % (len(tex_header), current)]
+        lines.append(" & ".join([r[1]] + r[3:]) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    return md, "\n".join(lines) + "\n", agg

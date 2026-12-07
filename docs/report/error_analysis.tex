@@ -1,265 +1,149 @@
 \section{Error Analysis}
 \label{sec:errors}
 
-The averages in Section~\ref{sec:results} hide where each method fails.
-In this section we group the test frames by capture condition and look at the
-frames on which each method does worst. All numbers come from the same
-per-frame results as Table~\ref{tab:results}. For the learned methods we
-compute every statistic per seed and report mean $\pm$ standard deviation
-over the three seeds; the drawn predictions are those of seed~0. $\JI$ is
-measured in the document frame on SmartDoc and in image coordinates on
-MIDV-500, so values from the two test sets are not directly comparable.
+We group the test frames by capture condition and look at the frames on
+which each method does worst. For the learned methods every statistic is
+computed per seed and reported as mean $\pm$ standard deviation over the
+three seeds; drawn predictions are those of seed~0. $\JI$ is measured in the
+document frame on SmartDoc and in the image on MIDV-500, so values from the
+two test sets are not directly comparable.
 
 \subsection{Failure categories}
 
-We define five categories that correspond to the assumptions of the classical
-pipelines. A frame can belong to more than one.
+We define five categories that correspond to the assumptions of the
+classical pipelines. A frame can belong to more than one.
 
 \begin{itemize}
-\item \emph{Low page-background contrast}: all SmartDoc background~05 frames,
-  plus the frames of each test set whose contrast between page and
-  background is in the lowest 10\% of that set. The contrast is the absolute
-  difference of the mean gray level in a thin band just inside the
-  ground-truth border and in a band of the same width just outside it
-  (4\% of the page diagonal, measured at a long side of 640 pixels).
+\item \emph{Low page-background contrast}: all SmartDoc background~05
+  frames, plus the frames of each test set in the lowest 10\% of the
+  absolute gray-level difference between thin bands just inside and just
+  outside the ground-truth border.
 \item \emph{Clutter}: the MIDV-500 CS and CA clips.
-\item \emph{Hand occlusion}: the MIDV-500 HS and HA clips, where the document
-  is held in a hand.
-\item \emph{Corners outside the frame}: the MIDV-500 PS and PA clips, and any
-  frame with a ground-truth corner more than 1\% of the long image side
-  outside the image.
+\item \emph{Hand occlusion}: the MIDV-500 HS and HA clips.
+\item \emph{Corners outside the frame}: the MIDV-500 PS and PA clips, and
+  any frame with a ground-truth corner outside the image.
 \item \emph{Motion blur}: the frames of each test set in the lowest 10\% of
-  the variance of the Laplacian, computed over the page interior with the
-  border band excluded.
+  the variance of the Laplacian over the page interior.
 \end{itemize}
 
-The two image measurements are relative to each test set because their
-absolute values depend on the resolution and the content of the dataset.
-The resulting thresholds are a contrast of 0.016 (gray levels scaled to
-$[0,1]$) and a Laplacian variance of 567 on SmartDoc, and 0.136 and 114 on
-MIDV-500. This gives 1{,}032 low-contrast frames (734 SmartDoc, 298
-MIDV-500), 600 clutter frames, 600 hand frames, 888 frames with corners
-outside the image (600 from the PS/PA clips and 288 from other MIDV-500
-clips) and 804 blurred frames (506 SmartDoc, 298 MIDV-500). Besides all 525
-background~05 frames, the low-contrast SmartDoc frames are 209 frames of
-background~04; the median contrast of these two backgrounds is 0.013 and
-0.023, against 0.105 to 0.232 for backgrounds 01 to 03.
-
-Because the categories mix the two test sets and overlap, we split them by
-test set in Table~\ref{tab:breakdown}. The table also lists the blurred
-frames that are in no other category, and bins the MIDV-500 frames by the
-share of the page area that lies inside the image.
+The image measurements are relative to each test set because their absolute
+values depend on resolution and content. Table~\ref{tab:breakdown} splits
+the categories by test set, lists the blurred frames that are in no other
+category, and bins the MIDV-500 frames by the share of the page area inside
+the image. Fig.~\ref{fig:gallery} shows the worst frame of each method in
+four categories.
 
 \input{tables/breakdown}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/gallery_overview.jpg}
+\caption{Worst frame of each method (columns) in four failure categories
+(rows): lowest $\JI$, averaged over seeds for \Mthree and \Mfour. Green:
+ground truth; red: prediction of that method (seed~0); the label gives its
+$\JI$ and the background (SmartDoc) or clip (MIDV-500). Gray: plane outside
+the image. The outside-frame row uses frames with at least half of the page
+in view.}
+\label{fig:gallery}
+\end{figure*}
+
 \subsection{Results by condition}
 
-\input{tables/smartdoc_background_mean_ji}
-
-\paragraph{SmartDoc}
-Table~\ref{tab:smartdoc_background_meanji} shows that background~05 is the
-hardest background for every method except \Mfour. Both classical methods
-collapse there (0.197 and 0.120, and no frame reaches $\JIdoc\ge0.9$), while
-the learned methods keep 0.939 (\Mthree) and 0.949 (\Mfour), a gap of 0.74
-to 0.83 between the families. \Mtwo also fails on background~04 (0.547,
-14.9\% of the frames at $\JIdoc\ge0.9$, and 205 of its 496 missed
-detections), the other low-contrast background, where \Mone still reaches
-0.899. After background~05, \Mone is weakest on background~02 (0.733, mean
-corner error 0.365 of the diagonal). Among the learned methods, \Mthree stays
-between 0.986 and 0.993 on backgrounds 01 to 04, while \Mfour drops to
-$0.817\pm0.034$ on background~04, with only $68.9\pm2.8$\% of the frames at
-$\JIdoc\ge0.9$. On the low-contrast SmartDoc frames as a whole
-(Table~\ref{tab:breakdown}), \Mthree keeps $0.953\pm0.006$ and \Mfour
-$0.864\pm0.029$, against 0.382 for \Mone and 0.261 for \Mtwo.
+On SmartDoc, besides the collapse of both classical methods on
+background~05 (Section~\ref{sec:results}), \Mtwo also fails on
+background~04, the other low-contrast background (0.547, with 205 frames
+without detection), where \Mone still reaches 0.899.
 
 \input{tables/midv500_condition_mean_ji}
 
-\paragraph{MIDV-500}
 On MIDV-500 (Table~\ref{tab:midv500_condition_meanji}) \Mtwo is the best
-method in nine of the ten conditions; only on TS is \Mthree ahead (0.862
-against 0.805). \Mtwo does best on the keyboard (KA, 0.931) and worst on the
-clips where the card leaves the frame (PS 0.305, PA 0.386) and on HS
-(0.518). \Mone stays between 0.025 (CA) and 0.378 (HA) in every condition.
-The learned methods are only competitive on the plain table (TS/TA). On the
-keyboard \Mthree drops to 0.352 and 0.372 and \Mfour to 0.096 and 0.153,
-although the keyboard clips have the highest page-background contrast of
-the set (median 0.641 for KS and 0.582 for KA). For \Mtwo, the clips of the
-phone marked A score higher than those of the phone marked S in all five
-conditions, and the A clips are also sharper in four of the five conditions
-(median Laplacian variance, e.g.\ 290 against 165 for PA and PS). For the
-other methods the A clips are not better in every condition; on TA all three
-score lower than on TS.
+method in nine of the ten conditions, and the learned methods are
+competitive only on the plain table (TS/TA). On the keyboard, which has the
+highest page-background contrast of the set (median 0.641 for KS and 0.582
+for KA), \Mthree drops to 0.352 and 0.372 and \Mfour to 0.096 and 0.153. For
+\Mtwo the A clips score higher than the S clips in all five conditions, and
+they are also sharper in four of them.
 
-\paragraph{Campus set}
-\TBD{Campus set by surface, once the photos are collected and labeled.}
+\TBD{Campus set results for \Mtwo and by surface, once the photos are
+collected and labeled.}
 
 \subsection{Where the classical methods break}
 
 \paragraph{Low contrast}
-On the low-contrast SmartDoc frames \Mone drops from 0.782 to 0.382 and \Mtwo
-from 0.767 to 0.261 (Table~\ref{tab:breakdown}). The worst \Mtwo frames
-(Fig.~\ref{fig:gal_contrast}, second row) are all from background~05: the
-light page on the light desk produces almost no border edges, so \Mtwo
-selects the dark magazine lying next to the page or a large quadrilateral
-formed by the edges of the desk and the image border. \Mone returns polygons
-that cover parts of the desk next to or around the page. On MIDV-500 the
-low-contrast frames come mostly from the PA, PS and HS clips (105, 98 and 89
-of 298), so their low scores (0.295 for \Mone, 0.324 for \Mtwo) mix contrast
-with the other two effects.
+On the low-contrast SmartDoc frames \Mone reaches 0.382 and \Mtwo 0.261
+(Table~\ref{tab:breakdown}). With almost no border edges, \Mtwo follows the
+dark magazine next to the page or the image border, and \Mone returns
+polygons that cover parts of the desk (Fig.~\ref{fig:gallery}). The low-contrast MIDV-500
+frames come mostly from the PA, PS and HS clips (105, 98 and 89 of 298), so
+their scores mix contrast with the other effects.
 
 \paragraph{Clutter}
-Clutter separates the two classical methods most clearly: \Mone reaches only
-0.078 on the CS/CA frames (0.025 on CA), while \Mtwo keeps 0.761. \Mone takes
-the largest closed contour, and in a cluttered scene this is rarely the card:
-in Fig.~\ref{fig:gal_clutter} it outlines a highlighter or another object on
-the desk, or nearly the whole image, and on 258 of the 300 CA frames it
-returns nothing. \Mtwo depends only on long straight edges, which the card
-keeps. When it fails, it locks onto another object with long straight
-edges, such as a stack of sticky notes, a memory module or a printed sheet
-lying next to the card.
+Clutter separates the classical methods most clearly: \Mone reaches 0.078
+on the CS/CA frames and \Mtwo 0.761. \Mone takes the largest closed contour,
+which in a cluttered scene is rarely the card: it outlines a highlighter or
+nearly the whole image, and on 258 of the 300 CA frames it returns nothing.
+\Mtwo depends only on long straight edges, which the card keeps; when it
+fails, it locks onto another straight-edged object such as a stack of
+sticky notes.
 
 \paragraph{Hand occlusion}
 With the card held in a hand \Mone reaches 0.365 and \Mtwo 0.688, but \Mtwo
-falls to 0.518 on HS, where the median contrast is the lowest of all
-conditions other than PS/PA (0.199) and 89 of the 300 frames are in the
-low-contrast category. In Fig.~\ref{fig:gal_hand} \Mone returns a contour
-that joins the card with the hand or with the background, or outlines a
-nearby sheet of paper or the keyboard. \Mtwo, when it fails, selects the
-sheet of paper the card lies on, a box behind it or a small region of the
-background. Several of these frames also show strong glare on the laminated
-card, which hides parts of its border.
+falls to 0.518 on HS, where 89 of the 300 frames are also low-contrast.
+\Mone joins the card with the hand or outlines a nearby sheet, \Mtwo selects
+the paper below the card or a box behind it, and glare on the laminated card hides
+parts of its border.
 
 \paragraph{Corners outside the frame}
-\Mone cannot return a corner outside the image by construction. \Mtwo can,
-because its corners are line intersections, but this does not help much in
-practice. On MIDV-500 frames with the whole page in view \Mtwo reaches
-0.806; with 50 to 99\% of the page area in view it drops to 0.280, slightly
-below \Mone (0.293), and with 1 to 50\% in view to 0.011
-(Table~\ref{tab:breakdown}). When the card is cut by the image border, only
-two or three of its sides are visible, and they compete with the other
-straight structures in the scene (Fig.~\ref{fig:gal_outside}, e.g.\ the
-fretboard of a string instrument in the PA21 clips). The PS/PA clips also
-contain 23 frames in which the page is completely out of view. Every method
-scores 0 on them, and so would a method that correctly reports no document,
-since a missing detection also counts as $\JI=0$.
+\Mone cannot return a corner outside the image. \Mtwo can, but this helps
+little: from 0.806 with the whole page in view it drops to 0.280 with 50 to
+99\% of the page area in view, slightly below \Mone (0.293), and to 0.011
+below 50\%. With only two or three visible sides, the card competes with
+other straight structures, such as the fretboard of a string instrument in
+the PA21 clips. On the 23 frames in which the page is completely out of
+view every method scores 0, as would a method that correctly reports no
+document.
 
 \paragraph{Motion blur}
-We find no evidence that blur on its own is a failure mode on our test
-sets. On the blurred SmartDoc frames every method scores within 0.06 of its
-result on the whole set (\Mone 0.792, \Mtwo 0.714, \Mthree
-$0.984\pm0.001$, \Mfour $0.950\pm0.016$), and the classical methods score
-higher on those that are in no other category (\Mone 0.883, \Mtwo 0.830).
-304 of the 506 blurred SmartDoc frames are from background~03, and in the
-worst \Mone examples the page covers only a small part of the image, so the
-sharpness measure partly reflects page size rather than motion. On MIDV-500
-the blurred frames are mostly from the PS and PA clips (103 and 64 of 298),
-and on the 53 blurred frames outside the other categories \Mtwo reaches
-0.905. We therefore do not show the blur gallery here; it is included with
-our results.
+We find no evidence that blur on its own causes failures. On the blurred
+SmartDoc frames every method scores within 0.06 of its result on the whole
+set, and the classical methods score higher on those in no other category
+(\Mone 0.883, \Mtwo 0.830). 304 of the 506 blurred SmartDoc frames are from
+background~03, and in the worst of them the page covers only a small part
+of the image, so the sharpness measure partly reflects page size. On the 53 blurred MIDV-500 frames outside the
+other categories \Mtwo reaches 0.905.
 
 \subsection{Where the learned methods break}
 
-Inside the SmartDoc domain the learned methods do not share the failures of
-the classical ones: low contrast costs \Mthree only 0.03 in $\JIdoc$
-(0.953 against 0.984), and both handle the occluded background~05. Their
-failures appear on MIDV-500, which differs from the training data in several
-ways at once: identity cards instead of A4 pages, other backgrounds, and
-portrait $1080\times1920$ frames instead of landscape $1920\times1080$ ones.
-Since both models resize every frame to $384\times384$ without padding, a
-portrait frame is squeezed along the other axis than the training frames.
-We did not run an experiment that separates these causes.
-
-The loss is not limited to the hard conditions. Even on MIDV-500 frames with
-the whole page in view \Mthree reaches only $0.468\pm0.094$ and \Mfour
-$0.328\pm0.070$, against 0.806 for \Mtwo. In the clutter, hand and
-outside-the-frame categories the learned methods are below \Mtwo, and \Mfour
-is also below \Mone in the hand and outside categories
-(Table~\ref{tab:breakdown}). Their failures thus coincide with those of
-\Mone in clutter but not with those of \Mtwo, and they also fail on the
-high-contrast keyboard clips, where both classical methods are better.
+Inside the SmartDoc domain the learned methods do not share the classical
+failures: on the low-contrast SmartDoc frames \Mthree keeps
+$0.953\pm0.006$. Their failures appear on MIDV-500, which differs from the
+training data in several ways at once: identity cards instead of A4 pages,
+other backgrounds, and portrait frames, which the $384\times384$ resize
+squeezes along the other axis than the landscape training frames. We did
+not separate these causes. Even with the whole page in view \Mthree reaches
+only $0.468\pm0.094$ and \Mfour $0.328\pm0.070$. Both are below \Mtwo in the
+clutter, hand and outside categories, \Mfour is also below \Mone in the
+latter two, and both fail on the high-contrast keyboard clips.
 
 \input{tables/prediction_shapes}
 
 Table~\ref{tab:shapes} shows how the predictions go wrong. On SmartDoc the
-median predicted area of all four methods is within 1\% of the ground truth.
-On MIDV-500 the learned methods predict quadrilaterals that are far too
-small: the median area ratio is $0.39\pm0.14$ for \Mthree and
-$0.20\pm0.03$ for \Mfour, and $57.5\pm9.8$\% and $78.9\pm8.2$\% of their
-predictions cover less than half of the card's area. \Mone errs the other
-way, with 72.0\% of its MIDV-500 predictions more than twice the size of the
-card, while \Mtwo keeps a median ratio of 0.99. The galleries show the same
-pattern. The mask of \Mthree covers only part of the card, typically the
-photo or a printed block, or a different object such as a memory module.
-The corners of \Mfour collapse towards the inside of the card, and
-$21.8\pm8.5$\% of its MIDV-500 predictions are not convex (1.5\% on
-SmartDoc), often self-intersecting. A soft-argmax over a heatmap without a
-clear peak returns a point near the middle of the probability mass, which is
-consistent with these collapsed corners.
+median predicted area of every method is within 1\% of the ground truth. On
+MIDV-500 the learned methods predict far too small quadrilaterals (median
+area ratio $0.39\pm0.14$ for \Mthree and $0.20\pm0.03$ for \Mfour), while
+\Mone errs the other way (72.0\% of its predictions more than twice the card
+area) and \Mtwo keeps a median ratio of 0.99. The mask of \Mthree covers
+only part of the card or another object, and the corners of \Mfour collapse
+inside the card: $21.8\pm8.5$\% of its MIDV-500 predictions are not convex.
+A soft-argmax over a heatmap without a clear peak returns a point near the
+middle of the probability mass, which is consistent with these collapsed
+corners. Neither learned method can place a corner outside the image
+(Section~\ref{sec:m3m4}); with 50 to 99\% of the page in view \Mthree
+reaches $0.233\pm0.096$ and \Mfour $0.083\pm0.016$.
 
-Neither learned method can place a corner outside the image
-(Section~\ref{sec:m3m4}). With 50 to 99\% of the page in view \Mthree
-reaches $0.233\pm0.096$ and \Mfour $0.083\pm0.016$, so fitting a polygon to
-the visible part of the mask loses less than predicting corners that are
-pulled to the border.
-
-\paragraph{Variation over seeds}
-On SmartDoc the seed standard deviation is at most 0.008 per background,
-except for \Mfour on background~04 (0.034), and much smaller than the
-differences between backgrounds. On MIDV-500 it is of the same size as the
-differences between conditions: up to 0.159 for \Mthree (HS) and 0.213 for
-\Mfour (TA). Which conditions a learned model handles outside its training
-domain therefore depends strongly on the seed, and a single run would not
-be a reliable estimate.
-
-\subsection{Failure examples}
-
-Figs.~\ref{fig:gal_contrast}--\ref{fig:gal_outside} show, for four
-categories, the frames with the lowest $\JI$ for each method (mean over
-seeds for the learned methods), at most one per video clip where possible.
-Every tile shows the ground truth in green and the predictions of all four
-methods, with the $\JI$ of each method below the image, so a frame that
-breaks one method can be compared with the others. The gray area around an
-image shows the part of the plane outside the frame.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/gallery_low_contrast.jpg}
-\caption{Low page-background contrast: worst frames per method. On
-background~05 (second row) \Mtwo selects the dark magazine next to the page
-or the desk edges, while both learned methods find the page. The worst
-frames of \Mthree and \Mfour are mostly MIDV-500 frames in which the card is
-largely or completely outside the image.}
-\label{fig:gal_contrast}
-\end{figure*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/gallery_clutter.jpg}
-\caption{Cluttered background (MIDV-500 CS/CA): worst frames per method.
-\Mone outlines objects on the desk instead of the card, \Mtwo follows other
-straight-edged objects (sticky notes, a memory module, a printed sheet),
-\Mthree covers only part of the card, and \Mfour returns small, often
-self-intersecting quadrilaterals inside it.}
-\label{fig:gal_clutter}
-\end{figure*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/gallery_hand.jpg}
-\caption{Hand occlusion (MIDV-500 HS/HA): worst frames per method. \Mone
-joins the card with the hand or the background, \Mtwo selects the paper
-below the card or objects behind it, and glare on the laminated card hides
-parts of its border.}
-\label{fig:gal_hand}
-\end{figure*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/gallery_outside_visible.jpg}
-\caption{Corners outside the frame, restricted to frames with at least half
-of the page area in view: worst frames per method. The classical methods
-are drawn to other straight structures in the scene (a fretboard, sticky
-notes, the image border), and the learned methods return small
-quadrilaterals inside the visible part of the image.}
-\label{fig:gal_outside}
-\end{figure*}
+The seed standard deviation is at most 0.008 per SmartDoc background except
+for \Mfour on background~04, but on MIDV-500 it reaches 0.159 for \Mthree
+(HS) and 0.213 for \Mfour (TA), as large as the differences between
+conditions. Which conditions a learned model handles outside its training
+domain therefore depends on the seed, and a single run would not be a
+reliable estimate.

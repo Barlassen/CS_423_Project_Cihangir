@@ -3,87 +3,45 @@
 
 We compared two classical and two learned document localization methods
 under one protocol on held-out SmartDoc documents and on ten MIDV-500
-document types covering all of its capture conditions. The third test set,
-phone photos taken on our campus, has not been collected yet, so all
-findings below are based on the first two.
+document types covering all capture conditions. The campus set has not been
+collected yet, so all findings are based on the first two test sets.
 
 \paragraph{Main findings}
-\begin{itemize}
-\item \emph{SmartDoc.} The learned methods are clearly ahead on the
-  benchmark: \Mthree reaches $\JIdoc=0.984\pm0.001$ and \Mfour
-  $0.952\pm0.004$, against 0.782 for \Mone and 0.767 for \Mtwo
-  (Table~\ref{tab:results}). The largest gap is on the low-contrast
-  background~05, where the classical methods drop to 0.197 and 0.120 while
-  the learned ones keep 0.939 and 0.949; \Mtwo also fails on the second
-  low-contrast background, 04 (0.547).
-\item \emph{Generalization.} Outside SmartDoc the ranking reverses. From
-  SmartDoc to MIDV-500 the mean $\JI$ falls by 0.08 for \Mtwo (0.767 to
-  0.690), by 0.54 for \Mone (0.782 to 0.242), by 0.57 for \Mthree (0.984 to
-  0.414) and by 0.68 for \Mfour (0.952 to 0.275). The share of frames with
-  $\JI\ge0.9$ falls from 67.3\% to 53.6\% for \Mtwo but from
-  $97.9$\% to $9.7$\% for \Mthree. The two test sets use different forms of
-  $\JI$, so these differences are indicative, but \Mtwo is the best
-  method in nine of the ten MIDV-500 conditions.
-\item \emph{Where geometry breaks.} The classical methods break where their
-  assumptions about the image break: when the page border has little
-  contrast against the background (both methods), when the largest closed
-  contour is not the page (\Mone in clutter, 0.078), and when the page is
-  partly outside the image or held in a hand (\Mtwo drops from 0.806 with
-  the page fully in view to 0.280 with 50 to 99\% in view, and to 0.518 on
-  HS). Edge-based line search (\Mtwo) is robust to clutter (0.761), which
-  the contour baseline is not. The learned methods do not break on
-  low contrast or clutter inside their training domain, but on MIDV-500
-  they score far below \Mtwo in every condition except the plain table,
-  including the high-contrast keyboard clips, and their predictions shrink to a part of
-  the card (median area ratio $0.39\pm0.14$ for \Mthree and $0.20\pm0.03$
-  for \Mfour). Their failures are therefore caused by the change of domain
-  rather than by the conditions that hurt the classical methods.
-\item \emph{Cost.} With one CPU thread the median time per frame is
-  4.3\,ms for \Mone, 14.0\,ms for \Mtwo, 64.3\,ms for \Mfour and 156.9\,ms
-  for \Mthree, and the learned models need 12.7 and 27.0\,MB of weights
-  (Table~\ref{tab:timing}). On SmartDoc the extra time of \Mthree buys about
-  0.2 in $\JIdoc$; on MIDV-500 the second cheapest method, \Mtwo, is
-  also the most accurate.
-\end{itemize}
-
-\paragraph{Project goals}
-All four methods were evaluated under one protocol on SmartDoc and
-MIDV-500, but not yet on the campus set, so this goal is only partly met.
-The best learned model exceeds $\JIdoc=0.95$ on the SmartDoc test split
-(\Mthree, $0.984\pm0.001$; \Mfour reaches $0.952\pm0.004$ on average but
-0.949 for one seed). We show four failure modes with examples (low
-contrast, clutter, hand occlusion and corners outside the frame); motion
-blur, the fifth category we defined, did not turn out to be a failure mode
-on our data. CPU latency was measured for every method.
+On SmartDoc the learned methods are clearly ahead, and the best one exceeds
+$\JIdoc=0.95$; the largest gap is on the low-contrast backgrounds. Outside
+SmartDoc the ranking reverses: \Mtwo loses little on MIDV-500 and is the
+best method in nine of the ten conditions, while the learned methods lose
+more than \Mone. The classical methods break where their assumptions about
+the image break: when the page border has little contrast against the
+background, when the largest closed contour is not the page (\Mone in
+clutter), and when the page is partly outside the image or held in a hand
+(\Mtwo). Line search is robust to clutter, which the contour baseline is
+not. The learned methods do not break on low contrast or clutter inside
+their training domain, but on MIDV-500 they fail even with the whole page
+in view and on high-contrast scenes, and their predictions shrink to a part
+of the card. Their failures are therefore caused by the change of domain
+rather than by the conditions that hurt the classical methods. On MIDV-500
+the second cheapest method, \Mtwo, is also the most accurate. Motion blur,
+the fifth category we defined, did not turn out to be a failure mode on our
+data.
 
 \paragraph{Limitations}
-The campus set is still empty, so we have no test on scenes that none of
-the methods was developed on other than MIDV-500, and no results by surface
-type. The SmartDoc test split contains one new document but the same five
-backgrounds as the training split, so it does not measure generalization
-to new scenes. We use ten of the fifty MIDV-500 document types, all of them
-identity documents rather than pages. The classical thresholds were tuned
+Without the campus set we have no results by surface type and no test on
+new scenes other than MIDV-500; the SmartDoc test split shares its five
+backgrounds with the training split. We use ten of the fifty MIDV-500
+document types, all identity documents. The classical thresholds were tuned
 on SmartDoc only, and the learned models were trained for short schedules
-(6 and 12 epochs) on a laptop. The failure categories overlap and are
-partly confounded (for example, most blurred and low-contrast MIDV-500
-frames come from the PS/PA clips), and the image measurements that define
-two of them are only proxies; the sharpness measure in particular also
-reflects the size of the page in the image. Frames in which the page is
-completely out of view score 0 for every method, so the protocol cannot
-reward a method that correctly reports no document. All times were measured
-on a single machine.
+on a laptop. The failure categories overlap, and the image measurements
+behind two of them are only proxies. Frames with the page completely out of
+view score 0 for every method, so the protocol cannot reward a method that
+correctly reports no document. All times come from a single machine.
 
 \paragraph{Future work}
-The error analysis suggests four directions. First, the learned models
-need training data that is closer to real phone captures: other document
-types and sizes, portrait frames or aspect-preserving resizing, larger
-rotations, hands and cluttered scenes. Second, the two families fail in
-different places, so a hybrid that uses the learned mask to restrict the
-line search of \Mtwo, or uses the edge support of \Mtwo to verify and
-refine a learned prediction, could combine the robustness of \Mtwo outside
-the training domain with the accuracy of \Mthree on low-contrast pages.
-Third, neither learned method can place a corner outside the image; a
-heatmap on a padded canvas or a direct regression of the hidden corners
-would address the PS/PA case. Fourth, a confidence score would let a method
-report no document when the page is out of view, and the evaluation should
-then score such frames separately.
+The learned models need training data closer to real phone captures:
+other document types, portrait frames or aspect-preserving resizing, hands
+and cluttered scenes. Since the two families fail in different places, a
+hybrid that restricts the line search of \Mtwo with a learned mask, or
+verifies a learned prediction with the edge support of \Mtwo, could combine
+their strengths. A heatmap on a padded canvas would let a learned method
+place corners outside the image, and a confidence score would let a method
+report that no document is present.
